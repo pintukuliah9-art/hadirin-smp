@@ -1,0 +1,5 @@
+{
+  "name": "Hadirin - Sistem Absensi Cerdas",
+  "description": "A comprehensive student attendance management system with Gemini AI integration for data analysis, reporting, and student risk assessment. Features include dashboard statistics, attendance logging, and student database management.",
+  "requestFramePermissions": []
+}
