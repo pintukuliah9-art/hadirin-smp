@@ -2,14 +2,17 @@
 import React from 'react';
 import { View } from '../types';
 import { Icons } from '../constants';
+import { User } from '../firebase';
 
 interface LayoutProps {
   children: React.ReactNode;
   activeView: View;
   setActiveView: (view: View) => void;
+  user: User | null;
+  onLogout: () => void;
 }
 
-const Layout: React.FC<LayoutProps> = ({ children, activeView, setActiveView }) => {
+const Layout: React.FC<LayoutProps> = ({ children, activeView, setActiveView, user, onLogout }) => {
   const navItems: { id: View; label: string; icon: React.FC }[] = [
     { id: 'dashboard', label: 'Dashboard', icon: Icons.Dashboard },
     { id: 'absensi', label: 'Input Absensi', icon: Icons.Attendance },
@@ -43,10 +46,24 @@ const Layout: React.FC<LayoutProps> = ({ children, activeView, setActiveView }) 
           ))}
         </nav>
         <div className="p-4 border-t border-indigo-800">
-          <div className="flex items-center space-x-3 text-xs text-indigo-300">
-            <div className="w-2 h-2 rounded-full bg-green-400"></div>
-            <span>System Active</span>
-          </div>
+          {user && (
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-2 overflow-hidden">
+                <img src={user.photoURL || ''} alt="" className="w-8 h-8 rounded-full border border-indigo-400" />
+                <div className="overflow-hidden">
+                  <p className="text-xs font-bold truncate">{user.displayName}</p>
+                  <p className="text-[10px] text-indigo-300 truncate">{user.email}</p>
+                </div>
+              </div>
+            </div>
+          )}
+          <button 
+            onClick={onLogout}
+            className="w-full text-left text-xs text-indigo-300 hover:text-white flex items-center space-x-2 transition-colors"
+          >
+            <Icons.Logout />
+            <span>Keluar Sesi</span>
+          </button>
         </div>
       </aside>
 
@@ -63,6 +80,9 @@ const Layout: React.FC<LayoutProps> = ({ children, activeView, setActiveView }) 
                 <item.icon />
               </button>
             ))}
+            <button onClick={onLogout} className="text-indigo-400">
+              <Icons.Logout />
+            </button>
           </div>
       </div>
 
@@ -73,9 +93,15 @@ const Layout: React.FC<LayoutProps> = ({ children, activeView, setActiveView }) 
             <h2 className="text-xl font-semibold text-slate-800 capitalize">{activeView.replace('-', ' ')}</h2>
             <div className="flex items-center space-x-4">
               <span className="text-sm text-slate-500 font-medium">{new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-              <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-xs uppercase">
-                AD
-              </div>
+              {user && (
+                <div className="flex items-center space-x-2">
+                  <div className="text-right">
+                    <p className="text-xs font-bold text-slate-800">{user.displayName}</p>
+                    <p className="text-[10px] text-slate-500">Guru / Pengajar</p>
+                  </div>
+                  <img src={user.photoURL || ''} alt="" className="w-8 h-8 rounded-full border border-slate-200" />
+                </div>
+              )}
             </div>
           </div>
         </header>

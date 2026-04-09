@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student data",
+      "type": "object",
+      "properties": {
+        "nis": { "type": "string", "description": "Nomor Induk Siswa" },
+        "nama": { "type": "string", "description": "Nama Lengkap" },
+        "kelas": { "type": "string", "description": "Kelas" }
+      },
+      "required": ["nis", "nama", "kelas"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance record for a student",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "tanggal": { "type": "string", "format": "date" },
+        "nis": { "type": "string" },
+        "nama": { "type": "string" },
+        "kelas": { "type": "string" },
+        "status": { "type": "string", "enum": ["Hadir", "Sakit", "Izin", "Alpa"] },
+        "keterangan": { "type": "string" },
+        "uid": { "type": "string", "description": "User ID of the teacher who recorded this" }
+      },
+      "required": ["timestamp", "tanggal", "nis", "nama", "kelas", "status", "uid"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Application user (teacher)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "teacher"] }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Global list of students"
+    },
+    "/attendance/{recordId}": {
+      "schema": "AttendanceRecord",
+      "description": "Attendance records"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    }
+  }
+}
